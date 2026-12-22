@@ -8,8 +8,8 @@ description: "Redis Pub/Sub microservices for Pravel (Rust), Transport.REDIS of 
 ## Install
 
 ```toml
-pravel = { git = "https://github.com/praveldev/pravel", features = ["microservices"] }
-pravel-transport-redis = { git = "https://github.com/praveldev/transport-redis" }
+pravel = { version = "0.1.0", features = ["microservices"] }
+pravel-transport-redis = "0.1.0"
 ```
 
 Or `pravel add pravel-transport-redis`; then enable the feature `microservices` of `pravel` yourself.

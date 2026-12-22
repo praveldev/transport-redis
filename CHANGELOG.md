@@ -1,6 +1,6 @@
 # Changelog
 
-`pravel-transport-redis` follows [Semantic Versioning](https://semver.org). Before 1.0, a new minor version may break code, and its entry says what to write instead. Nothing has been published on crates.io yet.
+`pravel-transport-redis` follows [Semantic Versioning](https://semver.org). Before 1.0, a new minor version may break code, and its entry says what to write instead.
 
 ## 0.1.0
 
