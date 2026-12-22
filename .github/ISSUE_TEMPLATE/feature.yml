@@ -1,0 +1,11 @@
+name: Feature
+description: Something pravel-transport-redis cannot do yet
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe the problem before the solution. Name the NestJS feature, if there is one.
+    validations:
+      required: true

@@ -1,0 +1,60 @@
+[workspace]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/transport-redis"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+serde_json = "1"
+tokio = "1.55"
+tracing = "0.1.45"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-transport-redis"
+description = "Messages over Redis Pub/Sub for pravel, compatible with Transport.REDIS of NestJS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["redis", "microservices", "messaging", "pubsub", "nestjs"]
+categories = ["network-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# `rediss://` URLs. `pravel/tls` brings the one provider of cryptography: without one, `rustls` panics.
+tls = ["redis/tokio-rustls-comp", "pravel/tls"]
+
+[dependencies]
+pravel = { workspace = true, features = ["microservices"] }
+# Request ids: 16 random bytes each.
+getrandom = "0.3"
+redis.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "test-util", "time"] }
